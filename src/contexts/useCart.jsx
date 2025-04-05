@@ -5,7 +5,8 @@ export const CartContext = createContext({
 })
 
 export const CartContextProvider = CartContext.Provider
-
-export default useCart = ()=>{
+ const useCart = ()=>{
     return useContext(CartContext)
 }
+
+export default useCart

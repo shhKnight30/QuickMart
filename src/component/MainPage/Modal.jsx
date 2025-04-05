@@ -1,9 +1,15 @@
 import React from 'react'
+import useCart from '../../contexts/useCart';
 
 
 
 function Modal({ isModalOpen, selectedProduct, setIsModalOpen }) {
   if (!isModalOpen || !selectedProduct) return null;
+  const {Items,setItems} = useCart()
+  const handleAddToCart = ()=>{
+    setItems([...Items,selectedProduct])
+  }
+
 
   return (
     <div className="fixed inset-0 bg-black bg-o cursor-pointerpacity-70 flex items-center justify-center z-50">
@@ -26,7 +32,7 @@ function Modal({ isModalOpen, selectedProduct, setIsModalOpen }) {
             <p className="text-lg font-bold text-indigo-600">${selectedProduct.price}</p>
 
             <div className="flex gap-4 mt-4 flex-wrap">
-              <button className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+              <button className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700" onClick={handleAddToCart}>
                 Add to Cart
               </button>
               <button className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">

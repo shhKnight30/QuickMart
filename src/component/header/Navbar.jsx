@@ -3,7 +3,7 @@ import { FaRegUserCircle } from "react-icons/fa";
 import { FaCartArrowDown } from "react-icons/fa6";
 import { CiShop } from "react-icons/ci";
 import { BsThreeDotsVertical } from "react-icons/bs";
-import { Link } from 'react-router-dom';
+import { NavLink  ,Link} from 'react-router-dom';
 import { FaDownload } from "react-icons/fa6";
 import Categories from '../MainPage/Categories';
 import { RiCustomerServiceLine } from "react-icons/ri";
@@ -16,17 +16,26 @@ const Navbar = () => {
         <div className='flex justify-between items-center  px-3 py-4 shadow-md rounded-2xl  sticky top-0 z-10  drop-shadow-[0_4px_6px_rgba(255,255,255,0.6)] bg-black  '>
             
             <div>
-                <Link to='/'>
+                <NavLink to='/'>
                 <svg    className="w-[120px] h-[40px] ml-9" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 70 23" fill="none"><g fill="#503CEB" clipPath="url(#a)"><path d="M9.946 13.107c0 2.264-1.776 3.945-4.84 3.945-2.619 0-4.551-1.12-5.106-1.614l.93-2.69c.954.897 2.575 1.547 3.907 1.57 1.31.022 2.264-.27 2.264-.964 0-.494-.488-.673-1.954-.917C1.044 11.762.352 10.44.352 8.624c0-1.793 1.932-3.406 4.818-3.406a9.56 9.56 0 0 1 4.284 1.075l-.796 2.599c-.555-.404-2.02-.917-3.485-.942-1.156-.022-1.976.202-1.976.672 0 .673 1.156.785 2.331.986 3.73.607 4.418 2.087 4.418 3.5ZM21.602 10.238v6.456H18.76v-6.097c0-1.726-.666-2.51-2.131-2.51-1.288 0-2.486.851-2.486 2.869v5.738H11.3V.914h2.84v5.738c.756-.896 1.665-1.434 3.33-1.434 2.533 0 4.132 1.658 4.132 5.02ZM34.5 11.135a5.96 5.96 0 0 1-.987 3.288 5.876 5.876 0 0 1-2.631 2.18 5.811 5.811 0 0 1-3.388.337 5.846 5.846 0 0 1-3.001-1.62 5.937 5.937 0 0 1-1.605-3.03 5.972 5.972 0 0 1 .334-3.42 5.907 5.907 0 0 1 2.16-2.656 5.823 5.823 0 0 1 7.403.734c.545.55.977 1.202 1.271 1.921a5.96 5.96 0 0 1 .445 2.266Zm-2.841 0a3.07 3.07 0 0 0-.51-1.694 3.026 3.026 0 0 0-1.354-1.122 2.993 2.993 0 0 0-3.291.66 3.076 3.076 0 0 0-.655 3.322 3.043 3.043 0 0 0 1.112 1.369 3 3 0 0 0 3.813-.38 3.066 3.066 0 0 0 .885-2.155ZM47.4 11.135c0 3.272-2.465 5.918-5.506 5.918-1.333 0-2.487-.515-3.375-1.546v6.926h-2.842V5.576h2.842v1.188c.888-1.031 2.042-1.546 3.375-1.546 3.045 0 5.506 2.644 5.506 5.917Zm-2.842 0a3.07 3.07 0 0 0-.51-1.694 3.026 3.026 0 0 0-1.354-1.123 2.993 2.993 0 0 0-3.291.661 3.076 3.076 0 0 0-.655 3.322 3.043 3.043 0 0 0 1.113 1.369 2.999 2.999 0 0 0 3.812-.38 3.066 3.066 0 0 0 .885-2.155ZM58.167 13.108c0 2.264-1.776 3.944-4.84 3.944-2.62 0-4.55-1.12-5.106-1.614l.93-2.689c.954.896 2.574 1.546 3.906 1.569 1.31.023 2.265-.27 2.265-.964 0-.493-.489-.672-1.954-.917-4.107-.672-4.795-1.994-4.795-3.81 0-1.793 1.931-3.406 4.817-3.406a9.564 9.564 0 0 1 4.285 1.075l-.796 2.596c-.555-.404-2.02-.917-3.486-.941-1.156-.023-1.976.202-1.976.672 0 .672 1.156.784 2.332.986 3.73.607 4.418 2.086 4.418 3.499ZM70 5.577l-7.101 16.855h-3.197l2.842-6.545-4.262-10.31h3.196l2.664 6.544 2.664-6.544H70Z"></path></g><defs><clipPath id="a"><path fill="#fff" d="M0 .914h70v21.52H0z"></path></clipPath></defs></svg>
-                </Link>
+                </NavLink>
             </div>
             <div className='flex flex-start items-center gap-5 p-1'> 
                 <input type="text" placeholder='Search for Products ,Brands and more ' className='border border-gray-300 px-4 py-2 rounded-lg w-[500px] outline-none text-purple-400 placeholder:text-indigo-600 focus:border-2 focus:border-indigo-600' />
                 <button className='flex items-center gap-3 
                 p-2 text-slate-200 transition hover:bg-zinc-900 
                 rounded-lg hover:text-blue-600 cursor-pointer'> <FaRegUserCircle/>Login</button>
-                <Link to="/cart" className='flex items-center gap-3
-                 p-3 pr-6 text-slate-200 hover:text-blue-600 transition cursor-pointer rounded-lg hover:bg-zinc-900'> <FaCartArrowDown />Cart</Link>
+                <NavLink
+                        to="/cart"
+                        className={({ isActive }) =>
+                            `flex items-center gap-3
+                            p-3 pr-6 text-slate-200 transition cursor-pointer rounded-lg hover:bg-zinc-900 
+                            ${isActive ? "bg-zinc-400 text-gray-950" : "hover:text-blue-600"}`
+                        }
+                    >
+                        <FaCartArrowDown /> Cart
+                </NavLink>
+
                 <button className='flex items-center gap-3  px-5 py-3 pr-7 text-slate-200 hover:text-blue-600 transition rounded-lg hover:bg-zinc-900'> <CiShop />become a seller</button>
                 <div className='p-3 transition rounded-full text-white hover:bg-zinc-900 hover:text-blue-600 relative group'> <BsThreeDotsVertical/>
                 <div className='hidden group-hover:block absolute  right-0 mt-2 bg-zinc-900 shadow-md rounded-lg p-3 w-48 '>
