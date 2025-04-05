@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+body{
+  background-color: #212121;
+  font-family: "Poppins", sans-serif;
+}
