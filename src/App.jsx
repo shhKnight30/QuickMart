@@ -2,7 +2,8 @@ import Navbar from './component/header/Navbar'
 import Footer from './component/footer/Footer'
 import { Outlet} from 'react-router-dom'
 import {CartContextProvider} from './contexts/useCart.jsx'
-import { use, useState } from 'react'
+import {  useState } from 'react'
+import Login from './component/login/Login.jsx'
 
 function App() {
     
@@ -12,7 +13,6 @@ const [Items,setItems] = useState([])
       <Navbar/>
       <Outlet/>
       <Footer/>
-
     </CartContextProvider>
   )
 }

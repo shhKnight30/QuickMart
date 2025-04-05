@@ -5,7 +5,6 @@ import { CiShop } from "react-icons/ci";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { NavLink  ,Link} from 'react-router-dom';
 import { FaDownload } from "react-icons/fa6";
-import Categories from '../MainPage/Categories';
 import { RiCustomerServiceLine } from "react-icons/ri";
 
 const Navbar = () => {
@@ -22,9 +21,9 @@ const Navbar = () => {
             </div>
             <div className='flex flex-start items-center gap-5 p-1'> 
                 <input type="text" placeholder='Search for Products ,Brands and more ' className='border border-gray-300 px-4 py-2 rounded-lg w-[500px] outline-none text-purple-400 placeholder:text-indigo-600 focus:border-2 focus:border-indigo-600' />
-                <button className='flex items-center gap-3 
+                <NavLink to='/login'  className='flex items-center gap-3 
                 p-2 text-slate-200 transition hover:bg-zinc-900 
-                rounded-lg hover:text-blue-600 cursor-pointer'> <FaRegUserCircle/>Login</button>
+                rounded-lg hover:text-blue-600 cursor-pointer'> <FaRegUserCircle/>Login</NavLink>
                 <NavLink
                         to="/cart"
                         className={({ isActive }) =>
@@ -36,7 +35,7 @@ const Navbar = () => {
                         <FaCartArrowDown /> Cart
                 </NavLink>
 
-                <button className='flex items-center gap-3  px-5 py-3 pr-7 text-slate-200 hover:text-blue-600 transition rounded-lg hover:bg-zinc-900'> <CiShop />become a seller</button>
+                <NavLink to='/seller' className='flex items-center gap-3  px-5 py-3 pr-7 text-slate-200 hover:text-blue-600 transition rounded-lg hover:bg-zinc-900'> <CiShop />become a seller</NavLink>
                 <div className='p-3 transition rounded-full text-white hover:bg-zinc-900 hover:text-blue-600 relative group'> <BsThreeDotsVertical/>
                 <div className='hidden group-hover:block absolute  right-0 mt-2 bg-zinc-900 shadow-md rounded-lg p-3 w-48 '>
                     <ul>

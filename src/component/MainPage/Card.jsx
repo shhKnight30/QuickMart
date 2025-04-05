@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Card = ({img,title,price}) => {
+const Card = ({ img,title,price}) => {
     
   return (
     <div className="w-[200px] h-[200px] flex flex-col cursor-pointer items-center bg-indigo-500 m-1 rounded-2xl transition-transform transform hover:scale-105 hover:shadow-lg hover:shadow-indigo-500/50">

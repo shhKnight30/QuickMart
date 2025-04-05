@@ -1,7 +1,8 @@
 import { createContext,useContext } from "react";
 
 export const CartContext = createContext({
-    Items : []
+    Items : [],
+    Products : [],
 })
 
 export const CartContextProvider = CartContext.Provider

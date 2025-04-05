@@ -2,11 +2,13 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import './index.css'
-import { Cart } from './component/Cart/Cart.jsx'
+import { Cart } from './component/cart/Cart.jsx'
 import App from './App.jsx'
-import Main from './component/MainPage/Main.jsx'
+import Main from './component/mainPage/Main.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Modal from './component/MainPage/Modal.jsx'
+import Modal from './component/mainPage/Modal.jsx'
+import Login from './component/login/Login.jsx'
+import Seller from './component/seller/Seller.jsx'
     const router = createBrowserRouter([
       {
         path:"/",
@@ -24,6 +26,14 @@ import Modal from './component/MainPage/Modal.jsx'
           {
             path:'/modal',
             element:<Modal/>
+          },
+          {
+            path:'/login',
+            element:<Login/>
+          },
+          {
+            path:'/seller',
+            element:<Seller/>
           }
         ]
       }

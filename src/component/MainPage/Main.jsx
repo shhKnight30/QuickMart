@@ -26,11 +26,11 @@ const Main = () => {
             <Categories/>
         </div>
     <div className='mx-auto my-15 w-[1280px] justify-center'>
-    {productChunks.map((chunks) => (
-        <div className="row flex object-contain justify-evenly mb-3 items-center rounded-3xl py-5 drop-shadow-[0_4px_6px_rgba(255,255,255,0.6)] bg-black">  
+    {productChunks.map((chunks,index) => (
+        <div key={index} className="row flex object-contain justify-evenly mb-3 items-center rounded-3xl py-5 drop-shadow-[0_4px_6px_rgba(255,255,255,0.6)] bg-black">  
         {
             chunks.map((product)=>(
-              <div onClick={() => {
+              <div key={product.id} onClick={() => {
                 setSelectedProduct(product);
                 setIsModalOpen(true);
               }}>
